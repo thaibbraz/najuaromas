@@ -1,0 +1,45 @@
+{%- comment -%}
+  Renders a product card.
+  Accepts:
+  - product: product object (optional; when blank, placeholder values below are used)
+  - placeholder_title, placeholder_image (asset name), placeholder_price, placeholder_tag
+{%- endcomment -%}
+{%- if product != blank -%}
+  <article class="product reveal">
+    <a href="{{ product.url }}" class="product__img">
+      {%- if product.featured_media -%}
+        {{ product.featured_media | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(min-width: 1000px) 33vw, (min-width: 560px) 50vw, 100vw', widths: '400, 600, 900', alt: product.featured_media.alt | default: product.title }}
+      {%- else -%}
+        {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+      {%- endif -%}
+      <span class="product__quick">Ver produto</span>
+      {%- unless product.available -%}<span class="product__badge">Esgotado</span>{%- endunless -%}
+    </a>
+    {%- if product.type != blank -%}<p class="product__tag">{{ product.type }}</p>{%- endif -%}
+    <h3><a href="{{ product.url }}">{{ product.title }}</a></h3>
+    {%- if product.metafields.custom.resumo != blank -%}
+      <p class="product__desc">{{ product.metafields.custom.resumo }}</p>
+    {%- else -%}
+      <p class="product__desc">{{ product.description | strip_html | truncatewords: 12 }}</p>
+    {%- endif -%}
+    <p class="product__price">
+      {%- if product.price_varies -%}a partir de {% endif -%}
+      {{ product.price_min | money }}
+      {%- if product.compare_at_price > product.price -%}<s>{{ product.compare_at_price | money }}</s>{%- endif -%}
+    </p>
+  </article>
+{%- else -%}
+  <article class="product reveal">
+    <a href="{{ routes.all_products_collection_url }}" class="product__img">
+      {%- if placeholder_image != blank -%}
+        <img src="{{ placeholder_image | asset_url }}" alt="{{ placeholder_title }}" loading="lazy" width="1000" height="1250">
+      {%- else -%}
+        {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+      {%- endif -%}
+    </a>
+    <p class="product__tag">{{ placeholder_tag | default: 'Exemplo' }}</p>
+    <h3>{{ placeholder_title | default: 'Nome do produto' }}</h3>
+    <p class="product__desc">Produto de exemplo. Cadastre seus produtos no painel da Shopify.</p>
+    <p class="product__price">{{ placeholder_price | default: 9990 | money }}</p>
+  </article>
+{%- endif -%}

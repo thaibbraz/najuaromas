@@ -1,0 +1,23 @@
+<section class="manifesto">
+  <div class="manifesto__badge reveal">
+    {%- if section.settings.image != blank -%}
+      {{ section.settings.image | image_url: width: 300 | image_tag: loading: 'lazy' }}
+    {%- else -%}
+      <img src="{{ 'logo.jpg' | asset_url }}" alt="{{ shop.name }}" loading="lazy" width="640" height="640">
+    {%- endif -%}
+  </div>
+  <blockquote class="reveal">{{ section.settings.quote }}</blockquote>
+  {%- if section.settings.signature != blank -%}<p class="signature reveal">{{ section.settings.signature }}</p>{%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Manifesto",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Selo / logo" },
+    { "type": "richtext", "id": "quote", "label": "Frase", "default": "<p>“Um aroma tem o poder de nos levar para casa, mesmo quando estamos nela. É sobre <em>desacelerar</em>, respirar fundo e sentir-se acolhida.”</p>" },
+    { "type": "text", "id": "signature", "label": "Assinatura", "default": "— Naju" }
+  ],
+  "presets": [{ "name": "Manifesto" }]
+}
+{% endschema %}

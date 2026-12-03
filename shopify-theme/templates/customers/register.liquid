@@ -1,0 +1,11 @@
+<div class="page-wrap page-wrap--form">
+  <h1>Criar conta</h1>
+  {%- form 'create_customer', class: 'form' -%}
+    {{ form.errors | default_errors }}
+    <label>Nome<input type="text" name="customer[first_name]" autocomplete="given-name"></label>
+    <label>Sobrenome<input type="text" name="customer[last_name]" autocomplete="family-name"></label>
+    <label>E-mail<input type="email" name="customer[email]" autocomplete="email" required></label>
+    <label>Senha<input type="password" name="customer[password]" autocomplete="new-password" required></label>
+    <button class="btn btn--solid btn--block">Criar conta</button>
+  {%- endform -%}
+</div>

@@ -1,0 +1,130 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero"
+    },
+    "marquee": {
+      "type": "marquee",
+      "blocks": {
+        "m1": {
+          "type": "item",
+          "settings": {
+            "text": "Produção artesanal"
+          }
+        },
+        "m2": {
+          "type": "item",
+          "settings": {
+            "text": "Fragrâncias delicadas"
+          }
+        },
+        "m3": {
+          "type": "item",
+          "settings": {
+            "text": "Embalado com carinho"
+          }
+        },
+        "m4": {
+          "type": "item",
+          "settings": {
+            "text": "Presentes que ficam na memória"
+          }
+        }
+      },
+      "block_order": [
+        "m1",
+        "m2",
+        "m3",
+        "m4"
+      ]
+    },
+    "manifesto": {
+      "type": "manifesto"
+    },
+    "featured": {
+      "type": "featured-collection"
+    },
+    "feature": {
+      "type": "feature"
+    },
+    "gifts": {
+      "type": "gifts",
+      "blocks": {
+        "g1": {
+          "type": "image",
+          "settings": {
+            "caption": "Kit Aconchego"
+          }
+        },
+        "g2": {
+          "type": "image",
+          "settings": {
+            "caption": "Para uma amiga especial"
+          }
+        },
+        "g3": {
+          "type": "image",
+          "settings": {
+            "caption": "Caixa Naju"
+          }
+        },
+        "g4": {
+          "type": "image",
+          "settings": {
+            "caption": "Lembrancinhas"
+          }
+        }
+      },
+      "block_order": [
+        "g1",
+        "g2",
+        "g3",
+        "g4"
+      ]
+    },
+    "about": {
+      "type": "about",
+      "blocks": {
+        "p1": {
+          "type": "pillar",
+          "settings": {
+            "title": "Aromaterapia",
+            "text": "Fragrâncias que acalmam"
+          }
+        },
+        "p2": {
+          "type": "pillar",
+          "settings": {
+            "title": "Bem-estar",
+            "text": "Pausas no dia a dia"
+          }
+        },
+        "p3": {
+          "type": "pillar",
+          "settings": {
+            "title": "Aconchego",
+            "text": "Sentir-se em casa"
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3"
+      ]
+    },
+    "contact": {
+      "type": "contact-cta"
+    }
+  },
+  "order": [
+    "hero",
+    "marquee",
+    "manifesto",
+    "featured",
+    "feature",
+    "gifts",
+    "about",
+    "contact"
+  ]
+}

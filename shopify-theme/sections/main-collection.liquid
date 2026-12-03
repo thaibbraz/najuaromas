@@ -1,0 +1,86 @@
+{%- liquid
+  assign chips = section.settings.chips
+-%}
+<div class="shop">
+  <header class="shop__head">
+    <p class="eyebrow reveal">{{ section.settings.eyebrow }}</p>
+    <h1 class="reveal">
+      {%- if collection.handle == 'all' -%}{{ section.settings.all_title }} <em>{{ section.settings.all_title_italic }}</em>{%- else -%}{{ collection.title }}{%- endif -%}
+    </h1>
+    {%- if collection.description != blank -%}
+      <div class="lead reveal">{{ collection.description }}</div>
+    {%- elsif collection.handle == 'all' and section.settings.all_text != blank -%}
+      <p class="lead reveal">{{ section.settings.all_text }}</p>
+    {%- endif -%}
+  </header>
+
+  {%- paginate collection.products by section.settings.per_page -%}
+    <div class="shop__bar">
+      <nav class="chips" aria-label="Categorias">
+        <a class="chip{% if collection.handle == 'all' %} active{% endif %}" href="{{ routes.all_products_collection_url }}">Todos</a>
+        {%- if chips != blank -%}
+          {%- for c in chips -%}
+            <a class="chip{% if c.handle == collection.handle %} active{% endif %}" href="{{ c.url }}">{{ c.title }}</a>
+          {%- endfor -%}
+        {%- else -%}
+          {%- for c in collections -%}
+            {%- unless c.handle == 'all' or c.handle == 'frontpage' or c.products_count == 0 -%}
+              <a class="chip{% if c.handle == collection.handle %} active{% endif %}" href="{{ c.url }}">{{ c.title }}</a>
+            {%- endunless -%}
+          {%- endfor -%}
+        {%- endif -%}
+      </nav>
+      <div class="shop__meta">
+        <span>{{ collection.products_count }} {% if collection.products_count == 1 %}produto{% else %}produtos{% endif %}</span>
+        <label class="sort"><span>Ordenar</span>
+          <select data-sort>
+            {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+            {%- for option in collection.sort_options -%}
+              <option value="{{ option.value }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name }}</option>
+            {%- endfor -%}
+          </select>
+        </label>
+      </div>
+    </div>
+
+    {%- if collection.products.size > 0 -%}
+      <div class="products products--shop">
+        {%- for product in collection.products -%}
+          {% render 'product-card', product: product %}
+        {%- endfor -%}
+      </div>
+      {%- if paginate.pages > 1 -%}
+        <nav class="pagination" aria-label="Paginação">
+          {%- if paginate.previous -%}<a href="{{ paginate.previous.url }}">←</a>{%- endif -%}
+          {%- for part in paginate.parts -%}
+            {%- if part.is_link -%}<a href="{{ part.url }}">{{ part.title }}</a>{%- else -%}<span{% if part.title == paginate.current_page %} class="current"{% endif %}>{{ part.title }}</span>{%- endif -%}
+          {%- endfor -%}
+          {%- if paginate.next -%}<a href="{{ paginate.next.url }}">→</a>{%- endif -%}
+        </nav>
+      {%- endif -%}
+    {%- else -%}
+      <div class="products products--shop">
+        {% render 'product-card', placeholder_title: 'Difusor de Varetas', placeholder_image: 'difusor-varetas.jpg', placeholder_price: 5990, placeholder_tag: 'Difusores' %}
+        {% render 'product-card', placeholder_title: 'Difusor Botânico', placeholder_image: 'alecrim.jpg', placeholder_price: 11990, placeholder_tag: 'Difusores' %}
+        {% render 'product-card', placeholder_title: 'Água para Lençóis', placeholder_image: 'agua-lencois.jpg', placeholder_price: 4990, placeholder_tag: 'Sprays' %}
+        {% render 'product-card', placeholder_title: 'Aromatizador Floral', placeholder_image: 'aromatizador-floral.jpg', placeholder_price: 12990, placeholder_tag: 'Decorativos' %}
+        {% render 'product-card', placeholder_title: 'Flor de Madeira', placeholder_image: 'flor-madeira.jpg', placeholder_price: 3990, placeholder_tag: 'Decorativos' %}
+        {% render 'product-card', placeholder_title: 'Kit Aconchego', placeholder_image: 'kit-presente.jpg', placeholder_price: 14990, placeholder_tag: 'Presentes' %}
+      </div>
+    {%- endif -%}
+  {%- endpaginate -%}
+</div>
+
+{% schema %}
+{
+  "name": "Coleção",
+  "settings": [
+    { "type": "range", "id": "per_page", "label": "Produtos por página", "min": 6, "max": 48, "step": 3, "default": 24 },
+    { "type": "collection_list", "id": "chips", "label": "Categorias no topo", "info": "Vazio = mostra todas as coleções com produtos." },
+    { "type": "text", "id": "eyebrow", "label": "Texto pequeno", "default": "A loja" },
+    { "type": "text", "id": "all_title", "label": "Título (todos os produtos)", "default": "Todos os" },
+    { "type": "text", "id": "all_title_italic", "label": "Título em itálico", "default": "aromas" },
+    { "type": "textarea", "id": "all_text", "label": "Texto (todos os produtos)", "default": "Difusores, sprays, peças decorativas e presentes, feitos à mão em pequenos lotes." }
+  ]
+}
+{% endschema %}

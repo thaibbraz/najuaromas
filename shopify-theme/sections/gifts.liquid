@@ -1,0 +1,56 @@
+{%- assign fallbacks = 'kit-presente.jpg,presente-amiga.jpg,caixa-presente.jpg,arranjo.jpg' | split: ',' -%}
+<section class="gifts" id="presentes">
+  <div class="gifts__intro">
+    {%- if section.settings.eyebrow != blank -%}<p class="eyebrow reveal">{{ section.settings.eyebrow }}</p>{%- endif -%}
+    <h2 class="reveal">{{ section.settings.title }} <em>{{ section.settings.title_italic }}</em></h2>
+    <p class="reveal">{{ section.settings.text }}</p>
+    {%- if section.settings.button_label != blank -%}
+      <a href="{{ section.settings.button_link | default: routes.all_products_collection_url }}" class="btn btn--solid reveal">{{ section.settings.button_label }}</a>
+    {%- endif -%}
+  </div>
+  <div class="gifts__grid">
+    {%- for block in section.blocks limit: 4 -%}
+      <figure class="g{{ forloop.index }} reveal" {{ block.shopify_attributes }}>
+        {%- if block.settings.link != blank -%}<a href="{{ block.settings.link }}">{%- endif -%}
+        {%- if block.settings.image != blank -%}
+          {{ block.settings.image | image_url: width: 700 | image_tag: loading: 'lazy' }}
+        {%- else -%}
+          <img src="{{ fallbacks[forloop.index0] | asset_url }}" alt="{{ block.settings.caption }}" loading="lazy" width="1000" height="1250">
+        {%- endif -%}
+        {%- if block.settings.caption != blank -%}<figcaption>{{ block.settings.caption }}</figcaption>{%- endif -%}
+        {%- if block.settings.link != blank -%}</a>{%- endif -%}
+      </figure>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Presentes",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Texto pequeno", "default": "Presentes" },
+    { "type": "text", "id": "title", "label": "Título", "default": "Um presente" },
+    { "type": "text", "id": "title_italic", "label": "Título (itálico)", "default": "para quem você ama" },
+    { "type": "textarea", "id": "text", "label": "Texto", "default": "Kits, lembrancinhas e mimos embalados à mão, com laço, tag e todo o cuidado. Do agrado de última hora ao presente especial para uma amiga." },
+    { "type": "text", "id": "button_label", "label": "Botão", "default": "Ver presentes" },
+    { "type": "url", "id": "button_link", "label": "Link do botão" }
+  ],
+  "blocks": [
+    { "type": "image", "name": "Imagem", "settings": [
+      { "type": "image_picker", "id": "image", "label": "Imagem" },
+      { "type": "text", "id": "caption", "label": "Legenda", "default": "Kit Aconchego" },
+      { "type": "url", "id": "link", "label": "Link" }
+    ]}
+  ],
+  "presets": [{
+    "name": "Presentes",
+    "blocks": [
+      { "type": "image", "settings": { "caption": "Kit Aconchego" } },
+      { "type": "image", "settings": { "caption": "Para uma amiga especial" } },
+      { "type": "image", "settings": { "caption": "Caixa Naju" } },
+      { "type": "image", "settings": { "caption": "Lembrancinhas" } }
+    ]
+  }]
+}
+{% endschema %}

@@ -1,0 +1,52 @@
+<div class="page-wrap cart-page">
+  <header class="shop__head">
+    <p class="eyebrow">Sacola</p>
+    <h1>Sua <em>sacola</em></h1>
+  </header>
+  {%- if cart.item_count > 0 -%}
+    <form action="{{ routes.cart_url }}" method="post" class="cart-page__form">
+      <div class="cart-page__items">
+        {%- for item in cart.items -%}
+          <div class="line line--page">
+            <a href="{{ item.url }}" class="line__img">
+              {%- if item.image -%}{{ item.image | image_url: width: 300 | image_tag: alt: item.product.title, loading: 'lazy' }}{%- endif -%}
+            </a>
+            <div class="line__info">
+              <a href="{{ item.url }}" class="line__name">{{ item.product.title }}</a>
+              {%- unless item.product.has_only_default_variant -%}<span class="line__opts">{{ item.variant.title | replace: ' / ', ' · ' }}</span>{%- endunless -%}
+              {%- for p in item.properties -%}
+                {%- unless p.last == blank or p.first contains '_' -%}<span class="line__opts">{{ p.first }}: {{ p.last }}</span>{%- endunless -%}
+              {%- endfor -%}
+              <div class="line__row">
+                <label class="qty qty--sm qty--input">
+                  <span class="visually-hidden">Quantidade</span>
+                  <input type="number" name="updates[]" value="{{ item.quantity }}" min="0">
+                </label>
+                <span class="line__price">{{ item.final_line_price | money }}</span>
+              </div>
+              <a href="{{ item.url_to_remove }}" class="line__remove">Remover</a>
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+      <aside class="cart-page__summary">
+        <label class="cart-page__note">
+          <span class="opt__label">Mensagem para presente</span>
+          <textarea name="note" rows="4" placeholder="Escreva a mensagem do cartão (opcional)">{{ cart.note }}</textarea>
+        </label>
+        <div class="drawer__total"><span>Subtotal</span><strong>{{ cart.total_price | money }}</strong></div>
+        <p class="drawer__note">Frete calculado na finalização.</p>
+        <button type="submit" name="update" class="btn btn--outline btn--block">Atualizar sacola</button>
+        <button type="submit" name="checkout" class="btn btn--solid btn--block">Finalizar compra</button>
+      </aside>
+    </form>
+  {%- else -%}
+    <div class="drawer__empty">
+      <p>Sua sacola está vazia.</p>
+      <a href="{{ routes.all_products_collection_url }}" class="btn btn--solid">Ver a loja</a>
+    </div>
+  {%- endif -%}
+</div>
+{% schema %}
+{ "name": "Página da sacola", "settings": [] }
+{% endschema %}

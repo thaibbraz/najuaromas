@@ -1,0 +1,24 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Naju",
+    "theme_version": "1.0.0",
+    "theme_author": "Naju Aromas",
+    "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
+    "theme_support_url": "https://help.shopify.com"
+  },
+  {
+    "name": "Cores",
+    "settings": [
+      { "type": "color", "id": "color_background", "label": "Fundo", "default": "#F7F2EA" },
+      { "type": "color", "id": "color_primary", "label": "Verde principal", "default": "#3F4B30" },
+      { "type": "color", "id": "color_accent", "label": "Dourado", "default": "#B08D57" }
+    ]
+  },
+  {
+    "name": "Ícone da aba",
+    "settings": [
+      { "type": "image_picker", "id": "favicon", "label": "Favicon" }
+    ]
+  }
+]

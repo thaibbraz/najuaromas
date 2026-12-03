@@ -1,0 +1,31 @@
+<div class="page-wrap page-wrap--narrow">
+  <p><a href="{{ routes.account_url }}" class="btn btn--link">← Minha conta</a></p>
+  <h1>Endereços</h1>
+  {%- paginate customer.addresses by 10 -%}
+    {%- for address in customer.addresses -%}
+      <div class="address">
+        {%- if address == customer.default_address -%}<p class="eyebrow">Padrão</p>{%- endif -%}
+        {{ address | format_address }}
+        {%- form 'customer_address', address -%}
+          <input type="hidden" name="_method" value="delete">
+          <button class="btn btn--link">Remover</button>
+        {%- endform -%}
+      </div>
+    {%- endfor -%}
+  {%- endpaginate -%}
+  <h2>Novo endereço</h2>
+  {%- form 'customer_address', customer.new_address, class: 'form' -%}
+    {{ form.errors | default_errors }}
+    <label>Nome<input name="address[first_name]" value="{{ form.first_name }}"></label>
+    <label>Sobrenome<input name="address[last_name]" value="{{ form.last_name }}"></label>
+    <label>Endereço<input name="address[address1]" value="{{ form.address1 }}"></label>
+    <label>Complemento<input name="address[address2]" value="{{ form.address2 }}"></label>
+    <label>Cidade<input name="address[city]" value="{{ form.city }}"></label>
+    <label>Estado<input name="address[province]" value="{{ form.province }}"></label>
+    <label>CEP<input name="address[zip]" value="{{ form.zip }}"></label>
+    <input type="hidden" name="address[country]" value="Brazil">
+    <label>Telefone<input name="address[phone]" value="{{ form.phone }}"></label>
+    <label class="check"><input type="checkbox" name="address[default]" value="1"> Usar como padrão</label>
+    <button class="btn btn--solid btn--block">Salvar</button>
+  {%- endform -%}
+</div>

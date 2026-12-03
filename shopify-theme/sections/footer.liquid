@@ -1,0 +1,37 @@
+<footer class="footer">
+  <div class="footer__brand">{{ section.settings.brand_first }} <em>{{ section.settings.brand_second }}</em></div>
+  <p>{{ section.settings.tagline }}</p>
+  <nav class="footer__links" aria-label="Rodapé">
+    {%- if section.settings.menu != blank -%}
+      {%- for link in section.settings.menu.links -%}
+        <a href="{{ link.url }}">{{ link.title }}</a>
+      {%- endfor -%}
+    {%- endif -%}
+    {%- if section.settings.instagram != blank -%}<a href="{{ section.settings.instagram }}" target="_blank" rel="noopener">Instagram</a>{%- endif -%}
+    {%- if section.settings.whatsapp != blank -%}<a href="{{ section.settings.whatsapp }}" target="_blank" rel="noopener">WhatsApp</a>{%- endif -%}
+  </nav>
+  {%- if section.settings.show_payment -%}
+    <ul class="footer__payments">
+      {%- for type in shop.enabled_payment_types -%}
+        <li>{{ type | payment_type_svg_tag }}</li>
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+  <p class="footer__small">© {{ 'now' | date: '%Y' }} {{ shop.name }}. {{ section.settings.copyright }}</p>
+</footer>
+
+{% schema %}
+{
+  "name": "Rodapé",
+  "settings": [
+    { "type": "text", "id": "brand_first", "label": "Nome (parte 1)", "default": "Naju" },
+    { "type": "text", "id": "brand_second", "label": "Nome (parte 2)", "default": "Aromas" },
+    { "type": "text", "id": "tagline", "label": "Frase", "default": "Aromaterapia · Bem-estar · Aconchego" },
+    { "type": "link_list", "id": "menu", "label": "Menu do rodapé", "default": "footer" },
+    { "type": "text", "id": "instagram", "label": "Instagram", "default": "https://www.instagram.com/najuaromas/" },
+    { "type": "text", "id": "whatsapp", "label": "WhatsApp", "default": "https://wa.me/message/DNF6Y4DW4Y3EL1" },
+    { "type": "checkbox", "id": "show_payment", "label": "Mostrar formas de pagamento", "default": true },
+    { "type": "text", "id": "copyright", "label": "Texto final", "default": "Feito com carinho." }
+  ]
+}
+{% endschema %}

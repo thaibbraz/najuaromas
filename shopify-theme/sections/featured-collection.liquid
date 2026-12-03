@@ -1,0 +1,48 @@
+{%- liquid
+  assign col = section.settings.collection
+  assign limit = section.settings.limit
+-%}
+<section class="collection" id="colecao">
+  <div class="section-head">
+    {%- if section.settings.eyebrow != blank -%}<p class="eyebrow reveal">{{ section.settings.eyebrow }}</p>{%- endif -%}
+    <h2 class="reveal">{{ section.settings.title }} <em>{{ section.settings.title_italic }}</em></h2>
+  </div>
+
+  <div class="products">
+    {%- if col != blank and col.products_count > 0 -%}
+      {%- for product in col.products limit: limit -%}
+        {% render 'product-card', product: product %}
+      {%- endfor -%}
+    {%- else -%}
+      {% render 'product-card', placeholder_title: 'Difusor de Varetas', placeholder_image: 'difusor-varetas.jpg', placeholder_price: 5990, placeholder_tag: 'Difusores' %}
+      {% render 'product-card', placeholder_title: 'Água para Lençóis', placeholder_image: 'agua-lencois.jpg', placeholder_price: 4990, placeholder_tag: 'Sprays' %}
+      {% render 'product-card', placeholder_title: 'Aromatizador Floral', placeholder_image: 'aromatizador-floral.jpg', placeholder_price: 12990, placeholder_tag: 'Decorativos' %}
+      {% render 'product-card', placeholder_title: 'Difusor Botânico', placeholder_image: 'alecrim.jpg', placeholder_price: 11990, placeholder_tag: 'Difusores' %}
+      {% render 'product-card', placeholder_title: 'Kit Lavanda', placeholder_image: 'lavanda.jpg', placeholder_price: 13990, placeholder_tag: 'Sprays' %}
+      {% render 'product-card', placeholder_title: 'Difusor Floral', placeholder_image: 'hero.jpg', placeholder_price: 9990, placeholder_tag: 'Difusores' %}
+    {%- endif -%}
+  </div>
+
+  {%- if section.settings.button_label != blank -%}
+    <div class="collection__cta reveal">
+      {%- if section.settings.cta_text != blank -%}<p>{{ section.settings.cta_text }}</p>{%- endif -%}
+      <a href="{% if col != blank %}{{ col.url }}{% else %}{{ routes.all_products_collection_url }}{% endif %}" class="btn btn--outline">{{ section.settings.button_label }}</a>
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Produtos em destaque",
+  "settings": [
+    { "type": "collection", "id": "collection", "label": "Coleção" },
+    { "type": "range", "id": "limit", "label": "Quantidade", "min": 3, "max": 12, "step": 3, "default": 6 },
+    { "type": "text", "id": "eyebrow", "label": "Texto pequeno", "default": "A coleção" },
+    { "type": "text", "id": "title", "label": "Título", "default": "Pequenos rituais" },
+    { "type": "text", "id": "title_italic", "label": "Título (itálico)", "default": "para todos os ambientes" },
+    { "type": "text", "id": "cta_text", "label": "Texto acima do botão", "default": "Difusores, sprays, peças decorativas e presentes." },
+    { "type": "text", "id": "button_label", "label": "Botão", "default": "Ver toda a loja" }
+  ],
+  "presets": [{ "name": "Produtos em destaque" }]
+}
+{% endschema %}

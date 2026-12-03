@@ -1,0 +1,59 @@
+Handle,Title,Body (HTML),Vendor,Type,Tags,Published,Option1 Name,Option1 Value,Option2 Name,Option2 Value,Variant SKU,Variant Inventory Tracker,Variant Inventory Qty,Variant Inventory Policy,Variant Fulfillment Service,Variant Price,Variant Requires Shipping,Variant Taxable,Variant Grams,Status
+difusor-de-varetas,Difusor de Varetas,"<p>Nosso difusor clássico, envasado à mão em vidro quadrado com tampa preta e varetas de fibra. Espalha o aroma de forma contínua e delicada, ideal para ambientes de até 15 m².</p>",Naju Aromas,Difusores,Difusores,TRUE,Fragrância,Bambu,Tamanho,100 ml,,shopify,10,deny,manual,59.90,TRUE,FALSE,400,active
+difusor-de-varetas,,,,,,,,Bambu,,250 ml,,shopify,10,deny,manual,89.90,TRUE,FALSE,400,
+difusor-de-varetas,,,,,,,,Lavanda,,100 ml,,shopify,10,deny,manual,59.90,TRUE,FALSE,400,
+difusor-de-varetas,,,,,,,,Lavanda,,250 ml,,shopify,10,deny,manual,89.90,TRUE,FALSE,400,
+difusor-de-varetas,,,,,,,,Chá Branco,,100 ml,,shopify,10,deny,manual,59.90,TRUE,FALSE,400,
+difusor-de-varetas,,,,,,,,Chá Branco,,250 ml,,shopify,10,deny,manual,89.90,TRUE,FALSE,400,
+difusor-de-varetas,,,,,,,,Alecrim,,100 ml,,shopify,10,deny,manual,59.90,TRUE,FALSE,400,
+difusor-de-varetas,,,,,,,,Alecrim,,250 ml,,shopify,10,deny,manual,89.90,TRUE,FALSE,400,
+difusor-de-varetas,,,,,,,,Flor de Algodão,,100 ml,,shopify,10,deny,manual,59.90,TRUE,FALSE,400,
+difusor-de-varetas,,,,,,,,Flor de Algodão,,250 ml,,shopify,10,deny,manual,89.90,TRUE,FALSE,400,
+difusor-botanico,Difusor Botânico,"<p>Um difusor que também é um pequeno jardim: ramos de alecrim suspensos no óleo aromático, em frasco de vidro com tampa de madeira e acabamento dourado.</p>",Naju Aromas,Difusores,Difusores,TRUE,Fragrância,Alecrim,,,,shopify,10,deny,manual,119.90,TRUE,FALSE,400,active
+difusor-botanico,,,,,,,,Bambu,,,,shopify,10,deny,manual,119.90,TRUE,FALSE,400,
+difusor-floral-cha-branco,Difusor Floral,<p>Frasco de vidro arredondado com flores de madeira que absorvem e liberam o aroma lentamente. Uma peça que decora e perfuma ao mesmo tempo.</p>,Naju Aromas,Difusores,Difusores,TRUE,Fragrância,Bambu,,,,shopify,10,deny,manual,99.90,TRUE,FALSE,400,active
+difusor-floral-cha-branco,,,,,,,,Lavanda,,,,shopify,10,deny,manual,99.90,TRUE,FALSE,400,
+difusor-floral-cha-branco,,,,,,,,Chá Branco,,,,shopify,10,deny,manual,99.90,TRUE,FALSE,400,
+difusor-floral-cha-branco,,,,,,,,Alecrim,,,,shopify,10,deny,manual,99.90,TRUE,FALSE,400,
+difusor-floral-cha-branco,,,,,,,,Flor de Algodão,,,,shopify,10,deny,manual,99.90,TRUE,FALSE,400,
+difusor-decorativo-dourado,Difusor Decorativo Dourado,"<p>Vidro lapidado em formato orgânico, tampa dourada e flor de madeira aromatizada. Para quem quer um aroma que também seja o destaque da decoração.</p>",Naju Aromas,Difusores,Difusores,TRUE,Fragrância,Bambu,,,,shopify,10,deny,manual,109.90,TRUE,FALSE,400,active
+difusor-decorativo-dourado,,,,,,,,Lavanda,,,,shopify,10,deny,manual,109.90,TRUE,FALSE,400,
+difusor-decorativo-dourado,,,,,,,,Chá Branco,,,,shopify,10,deny,manual,109.90,TRUE,FALSE,400,
+difusor-decorativo-dourado,,,,,,,,Alecrim,,,,shopify,10,deny,manual,109.90,TRUE,FALSE,400,
+difusor-decorativo-dourado,,,,,,,,Flor de Algodão,,,,shopify,10,deny,manual,109.90,TRUE,FALSE,400,
+agua-para-lencois,Água para Lençóis,"<p>Borrife sobre lençóis, travesseiros e toalhas antes de dormir. Perfume leve, que acalma e deixa a cama com cheirinho de roupa limpa.</p>",Naju Aromas,Sprays,Sprays,TRUE,Fragrância,Flor de Algodão,,,,shopify,10,deny,manual,49.90,TRUE,FALSE,400,active
+agua-para-lencois,,,,,,,,Lavanda,,,,shopify,10,deny,manual,49.90,TRUE,FALSE,400,
+agua-para-lencois,,,,,,,,Chá Branco,,,,shopify,10,deny,manual,49.90,TRUE,FALSE,400,
+home-spray,Home Spray,<p>Aromatizador em spray para ambientes e tecidos. Perfuma na hora e é perfeito para receber visitas.</p>,Naju Aromas,Sprays,Sprays,TRUE,Fragrância,Bambu,,,,shopify,10,deny,manual,49.90,TRUE,FALSE,400,active
+home-spray,,,,,,,,Lavanda,,,,shopify,10,deny,manual,49.90,TRUE,FALSE,400,
+home-spray,,,,,,,,Chá Branco,,,,shopify,10,deny,manual,49.90,TRUE,FALSE,400,
+home-spray,,,,,,,,Alecrim,,,,shopify,10,deny,manual,49.90,TRUE,FALSE,400,
+home-spray,,,,,,,,Flor de Algodão,,,,shopify,10,deny,manual,49.90,TRUE,FALSE,400,
+kit-lavanda,Kit Lavanda,<p>Home spray de lavanda acompanhado de difusor em vidro trabalhado com pingente de folha. O clássico do relaxamento em versão para presentear ou se presentear.</p>,Naju Aromas,Sprays,Sprays,TRUE,Title,Default Title,,,,shopify,10,deny,manual,139.90,TRUE,FALSE,400,active
+aromatizador-floral,Aromatizador Floral,"<p>Pote de vidro amplo, coroado com um arranjo de flores de tecido e madeira. Perfuma o ambiente e funciona como peça de centro.</p>",Naju Aromas,Decorativos,Decorativos,TRUE,Fragrância,Bambu,,,,shopify,10,deny,manual,129.90,TRUE,FALSE,400,active
+aromatizador-floral,,,,,,,,Lavanda,,,,shopify,10,deny,manual,129.90,TRUE,FALSE,400,
+aromatizador-floral,,,,,,,,Chá Branco,,,,shopify,10,deny,manual,129.90,TRUE,FALSE,400,
+aromatizador-floral,,,,,,,,Alecrim,,,,shopify,10,deny,manual,129.90,TRUE,FALSE,400,
+aromatizador-floral,,,,,,,,Flor de Algodão,,,,shopify,10,deny,manual,129.90,TRUE,FALSE,400,
+flor-de-madeira,Flor de Madeira Aromatizada,"<p>Rosa feita em madeira, que absorve a essência e libera o aroma devagar. Coloque sobre um difusor, uma bandeja ou na gaveta.</p>",Naju Aromas,Decorativos,Decorativos,TRUE,Cor,Rosé,,,,shopify,10,deny,manual,39.90,TRUE,FALSE,400,active
+flor-de-madeira,,,,,,,,Natural,,,,shopify,10,deny,manual,39.90,TRUE,FALSE,400,
+flor-de-madeira,,,,,,,,Preta,,,,shopify,10,deny,manual,39.90,TRUE,FALSE,400,
+arranjo-aromatico,Arranjo Aromático,"<p>Pequeno vaso de vidro com arranjo de flores e varetas aromáticas. Delicado para mesas de cabeceira, escrivaninhas e lavabos.</p>",Naju Aromas,Decorativos,Decorativos,TRUE,Fragrância,Bambu,,,,shopify,10,deny,manual,79.90,TRUE,FALSE,400,active
+arranjo-aromatico,,,,,,,,Lavanda,,,,shopify,10,deny,manual,79.90,TRUE,FALSE,400,
+arranjo-aromatico,,,,,,,,Chá Branco,,,,shopify,10,deny,manual,79.90,TRUE,FALSE,400,
+arranjo-aromatico,,,,,,,,Alecrim,,,,shopify,10,deny,manual,79.90,TRUE,FALSE,400,
+arranjo-aromatico,,,,,,,,Flor de Algodão,,,,shopify,10,deny,manual,79.90,TRUE,FALSE,400,
+kit-aconchego,Kit Aconchego,"<p>Home spray e difusor de varetas embalados em sacola translúcida com laço de cetim verde, palha e tag personalizada.</p>",Naju Aromas,Presentes,Presentes,TRUE,Fragrância,Bambu,,,,shopify,10,deny,manual,149.90,TRUE,FALSE,400,active
+kit-aconchego,,,,,,,,Lavanda,,,,shopify,10,deny,manual,149.90,TRUE,FALSE,400,
+kit-aconchego,,,,,,,,Chá Branco,,,,shopify,10,deny,manual,149.90,TRUE,FALSE,400,
+kit-aconchego,,,,,,,,Alecrim,,,,shopify,10,deny,manual,149.90,TRUE,FALSE,400,
+kit-aconchego,,,,,,,,Flor de Algodão,,,,shopify,10,deny,manual,149.90,TRUE,FALSE,400,
+caixa-presente-naju,Caixa Presente Naju,"<p>Caixa kraft com visor, laço e seleção de produtos Naju. Acompanha cartão para mensagem.</p>",Naju Aromas,Presentes,Presentes,TRUE,Title,Default Title,,,,shopify,10,deny,manual,169.90,TRUE,FALSE,400,active
+presente-amiga-especial,Presente para uma Amiga,<p>Aromatizador em vidro quadrado decorado com laço de cetim e flor. Já vai embalado para presente.</p>,Naju Aromas,Presentes,Presentes,TRUE,Cor do laço,Rosa,,,,shopify,10,deny,manual,99.90,TRUE,FALSE,400,active
+presente-amiga-especial,,,,,,,,Verde,,,,shopify,10,deny,manual,99.90,TRUE,FALSE,400,
+presente-amiga-especial,,,,,,,,Natural,,,,shopify,10,deny,manual,99.90,TRUE,FALSE,400,
+lembrancinha,Lembrancinha Naju,"<p>Mini aromatizador em sacolinha com laço e flor de madeira. Perfeito para lembrancinhas de aniversário, chá e eventos. Consulte valores para quantidades maiores.</p>",Naju Aromas,Presentes,Presentes,TRUE,Fragrância,Bambu,,,,shopify,10,deny,manual,29.90,TRUE,FALSE,400,active
+lembrancinha,,,,,,,,Lavanda,,,,shopify,10,deny,manual,29.90,TRUE,FALSE,400,
+lembrancinha,,,,,,,,Chá Branco,,,,shopify,10,deny,manual,29.90,TRUE,FALSE,400,
+lembrancinha,,,,,,,,Alecrim,,,,shopify,10,deny,manual,29.90,TRUE,FALSE,400,
+lembrancinha,,,,,,,,Flor de Algodão,,,,shopify,10,deny,manual,29.90,TRUE,FALSE,400,

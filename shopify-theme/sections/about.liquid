@@ -1,0 +1,51 @@
+<section class="about" id="sobre">
+  <div class="about__media reveal">
+    <div class="arch arch--soft">
+      {%- if section.settings.image != blank -%}
+        {{ section.settings.image | image_url: width: 900 | image_tag: loading: 'lazy' }}
+      {%- else -%}
+        <img src="{{ 'artesanal.jpg' | asset_url }}" alt="Produção artesanal" loading="lazy" width="1000" height="1250">
+      {%- endif -%}
+    </div>
+  </div>
+  <div class="about__text">
+    {%- if section.settings.eyebrow != blank -%}<p class="eyebrow reveal">{{ section.settings.eyebrow }}</p>{%- endif -%}
+    <h2 class="reveal">{{ section.settings.title }} <em>{{ section.settings.title_italic }}</em></h2>
+    <div class="reveal about__body">{{ section.settings.text }}</div>
+    {%- if section.blocks.size > 0 -%}
+      <ul class="pillars reveal">
+        {%- for block in section.blocks -%}
+          <li {{ block.shopify_attributes }}><strong>{{ block.settings.title }}</strong><span>{{ block.settings.text }}</span></li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Sobre",
+  "max_blocks": 3,
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Imagem" },
+    { "type": "text", "id": "eyebrow", "label": "Texto pequeno", "default": "Sobre a Naju" },
+    { "type": "text", "id": "title", "label": "Título", "default": "Feito à mão," },
+    { "type": "text", "id": "title_italic", "label": "Título (itálico)", "default": "de casa para a sua casa" },
+    { "type": "richtext", "id": "text", "label": "Texto", "default": "<p>A Naju Aromas nasceu do desejo de levar aconchego para dentro dos lares. Cada frasco é envasado, etiquetado e embalado artesanalmente, em pequenos lotes, com atenção a cada detalhe.</p><p>Acreditamos que o cheiro de um ambiente muda a forma como a gente se sente nele. Por isso, criamos fragrâncias que acolhem, acalmam e ficam na memória.</p>" }
+  ],
+  "blocks": [
+    { "type": "pillar", "name": "Pilar", "settings": [
+      { "type": "text", "id": "title", "label": "Título", "default": "Aromaterapia" },
+      { "type": "text", "id": "text", "label": "Texto", "default": "Fragrâncias que acalmam" }
+    ]}
+  ],
+  "presets": [{
+    "name": "Sobre",
+    "blocks": [
+      { "type": "pillar", "settings": { "title": "Aromaterapia", "text": "Fragrâncias que acalmam" } },
+      { "type": "pillar", "settings": { "title": "Bem-estar", "text": "Pausas no dia a dia" } },
+      { "type": "pillar", "settings": { "title": "Aconchego", "text": "Sentir-se em casa" } }
+    ]
+  }]
+}
+{% endschema %}

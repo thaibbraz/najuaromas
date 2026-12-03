@@ -1,0 +1,53 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "k1": {
+          "type": "perk",
+          "settings": {
+            "text": "Feito à mão em pequenos lotes"
+          }
+        },
+        "k2": {
+          "type": "perk",
+          "settings": {
+            "text": "Embalagem para presente disponível"
+          }
+        },
+        "k3": {
+          "type": "perk",
+          "settings": {
+            "text": "Pix, cartão e boleto"
+          }
+        },
+        "a1": {
+          "type": "accordion",
+          "settings": {
+            "title": "Como usar",
+            "text": "<p>Retire a tampa, coloque as varetas e vire-as a cada 3 ou 4 dias para renovar o aroma. Mantenha longe do sol direto e de superfícies sensíveis.</p>",
+            "open": true
+          }
+        },
+        "a2": {
+          "type": "accordion",
+          "settings": {
+            "title": "Entrega",
+            "text": "<p>Enviamos para todo o Brasil. O prazo e o valor do frete são calculados na finalização da compra.</p>",
+            "open": false
+          }
+        }
+      },
+      "block_order": [
+        "k1",
+        "k2",
+        "k3",
+        "a1",
+        "a2"
+      ]
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

@@ -1,0 +1,28 @@
+<div class="strip" aria-hidden="true">
+  <div class="strip__track">
+    {%- for i in (1..2) -%}
+      {%- for block in section.blocks -%}
+        <span {{ block.shopify_attributes }}>{{ block.settings.text }}</span><i>✦</i>
+      {%- endfor -%}
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Faixa de frases",
+  "max_blocks": 8,
+  "blocks": [
+    { "type": "item", "name": "Frase", "settings": [{ "type": "text", "id": "text", "label": "Texto", "default": "Produção artesanal" }] }
+  ],
+  "presets": [{
+    "name": "Faixa de frases",
+    "blocks": [
+      { "type": "item", "settings": { "text": "Produção artesanal" } },
+      { "type": "item", "settings": { "text": "Fragrâncias delicadas" } },
+      { "type": "item", "settings": { "text": "Embalado com carinho" } },
+      { "type": "item", "settings": { "text": "Presentes que ficam na memória" } }
+    ]
+  }]
+}
+{% endschema %}

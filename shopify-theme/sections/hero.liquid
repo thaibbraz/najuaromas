@@ -1,0 +1,50 @@
+<section class="hero" id="inicio">
+  <div class="hero__text">
+    {%- if section.settings.eyebrow != blank -%}<p class="eyebrow reveal">{{ section.settings.eyebrow }}</p>{%- endif -%}
+    <h1 class="reveal">{{ section.settings.title }}<br><span class="script">{{ section.settings.script }}</span></h1>
+    {%- if section.settings.text != blank -%}<p class="lead reveal">{{ section.settings.text }}</p>{%- endif -%}
+    <div class="hero__actions reveal">
+      {%- if section.settings.button_label != blank -%}
+        <a href="{{ section.settings.button_link | default: routes.all_products_collection_url }}" class="btn btn--solid">{{ section.settings.button_label }}</a>
+      {%- endif -%}
+      {%- if section.settings.link_label != blank -%}
+        <a href="{{ section.settings.link_url | default: '#colecao' }}" class="btn btn--link">{{ section.settings.link_label }} <span>→</span></a>
+      {%- endif -%}
+    </div>
+  </div>
+  <div class="hero__media reveal">
+    <div class="arch">
+      {%- if section.settings.image != blank -%}
+        {{ section.settings.image | image_url: width: 1200 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '600, 900, 1200', sizes: '(min-width: 820px) 470px, 86vw' }}
+      {%- else -%}
+        <img src="{{ 'hero.jpg' | asset_url }}" alt="Difusor Naju Aromas" width="1100" height="1466" fetchpriority="high">
+      {%- endif -%}
+    </div>
+    {%- if section.settings.seal_text != blank -%}
+      <div class="hero__seal" aria-hidden="true">
+        <svg viewBox="0 0 120 120"><defs><path id="circ-{{ section.id }}" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text><textPath href="#circ-{{ section.id }}" textLength="286" lengthAdjust="spacing">{{ section.settings.seal_text }} </textPath></text></svg>
+        <span>{{ section.settings.seal_letter }}</span>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Destaque principal",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Imagem" },
+    { "type": "text", "id": "eyebrow", "label": "Texto pequeno", "default": "Aromaterapia · Bem-estar · Aconchego" },
+    { "type": "text", "id": "title", "label": "Título", "default": "Cheiro de casa" },
+    { "type": "text", "id": "script", "label": "Título manuscrito", "default": "que abraça a alma" },
+    { "type": "textarea", "id": "text", "label": "Texto", "default": "Aromatizadores e difusores feitos à mão, em pequenas porções, para transformar cada canto da sua casa em um lugar de pausa." },
+    { "type": "text", "id": "button_label", "label": "Botão", "default": "Comprar agora" },
+    { "type": "url", "id": "button_link", "label": "Link do botão" },
+    { "type": "text", "id": "link_label", "label": "Link secundário", "default": "Conhecer a coleção" },
+    { "type": "text", "id": "link_url", "label": "Destino do link secundário", "default": "#colecao" },
+    { "type": "text", "id": "seal_text", "label": "Texto do selo giratório", "default": "feito à mão · com carinho ·" },
+    { "type": "text", "id": "seal_letter", "label": "Letra do selo", "default": "N" }
+  ],
+  "presets": [{ "name": "Destaque principal" }]
+}
+{% endschema %}

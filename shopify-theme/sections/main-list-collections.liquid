@@ -1,0 +1,29 @@
+<div class="shop">
+  <header class="shop__head">
+    <p class="eyebrow reveal">Coleções</p>
+    <h1 class="reveal">Encontre o seu <em>aroma</em></h1>
+  </header>
+  <div class="products products--shop">
+    {%- for c in collections -%}
+      {%- unless c.handle == 'frontpage' -%}
+        <article class="product reveal">
+          <a href="{{ c.url }}" class="product__img">
+            {%- if c.image -%}
+              {{ c.image | image_url: width: 900 | image_tag: loading: 'lazy', alt: c.title }}
+            {%- elsif c.products.first.featured_media -%}
+              {{ c.products.first.featured_media | image_url: width: 900 | image_tag: loading: 'lazy', alt: c.title }}
+            {%- else -%}
+              {{ 'collection-1' | placeholder_svg_tag: 'placeholder-svg' }}
+            {%- endif -%}
+            <span class="product__quick">Ver coleção</span>
+          </a>
+          <h3><a href="{{ c.url }}">{{ c.title }}</a></h3>
+          <p class="product__desc">{{ c.products_count }} {% if c.products_count == 1 %}produto{% else %}produtos{% endif %}</p>
+        </article>
+      {%- endunless -%}
+    {%- endfor -%}
+  </div>
+</div>
+{% schema %}
+{ "name": "Lista de coleções", "settings": [] }
+{% endschema %}

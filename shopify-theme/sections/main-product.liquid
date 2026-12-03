@@ -1,0 +1,137 @@
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign col = product.collections.first
+-%}
+<div class="pdp" data-product-section>
+  <div class="pdp__media reveal">
+    <div class="pdp__img" data-main-image>
+      {%- if product.featured_media -%}
+        {{ current_variant.featured_media | default: product.featured_media | image_url: width: 1400 | image_tag: loading: 'eager', widths: '600, 900, 1200, 1400', sizes: '(min-width: 1000px) 50vw, 100vw', alt: product.title }}
+      {%- else -%}
+        {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+      {%- endif -%}
+    </div>
+    {%- if product.media.size > 1 -%}
+      <div class="pdp__thumbs">
+        {%- for media in product.media -%}
+          {%- if media.media_type == 'image' -%}
+            <button type="button" class="pdp__thumb{% if media.id == product.featured_media.id %} active{% endif %}" data-src="{{ media | image_url: width: 1400 }}" data-media-id="{{ media.id }}" aria-label="Ver imagem {{ forloop.index }}">
+              {{ media | image_url: width: 200 | image_tag: loading: 'lazy', alt: '' }}
+            </button>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+
+  <div class="pdp__info">
+    <nav class="crumbs">
+      <a href="{{ routes.all_products_collection_url }}">Loja</a>
+      {%- if col -%} / <a href="{{ col.url }}">{{ col.title }}</a>{%- endif -%}
+    </nav>
+    <h1 class="pdp__title">{{ product.title }}</h1>
+    <p class="pdp__price">
+      <span data-price>{{ current_variant.price | money }}</span>
+      <s data-compare{% unless current_variant.compare_at_price > current_variant.price %} hidden{% endunless %}>{{ current_variant.compare_at_price | money }}</s>
+    </p>
+    <div class="pdp__desc rte">{{ product.description }}</div>
+
+    {%- form 'product', product, class: 'pdp__form' -%}
+      <input type="hidden" name="id" value="{{ current_variant.id }}" data-variant-id>
+
+      {%- unless product.has_only_default_variant -%}
+        {%- for option in product.options_with_values -%}
+          <div class="opt">
+            <p class="opt__label">{{ option.name }}: <span data-sel="{{ forloop.index0 }}">{{ option.selected_value }}</span></p>
+            <div class="opt__values">
+              {%- for value in option.values -%}
+                <button type="button" class="pill{% if option.selected_value == value %} active{% endif %}" data-opt="{{ forloop.parentloop.index0 }}" data-value="{{ value | escape }}">{{ value }}</button>
+              {%- endfor -%}
+            </div>
+          </div>
+        {%- endfor -%}
+      {%- endunless -%}
+
+      {%- if section.settings.show_gift_message -%}
+        <details class="acc acc--gift">
+          <summary>Mensagem para presente</summary>
+          <textarea name="properties[Mensagem]" rows="3" maxlength="200" placeholder="Escreva a mensagem do cartão (opcional)"></textarea>
+        </details>
+      {%- endif -%}
+
+      <div class="pdp__buy">
+        <div class="qty">
+          <button type="button" data-qty-minus aria-label="Diminuir">−</button>
+          <input type="number" name="quantity" value="1" min="1" data-qty-input aria-label="Quantidade">
+          <button type="button" data-qty-plus aria-label="Aumentar">+</button>
+        </div>
+        <button type="submit" name="add" class="btn btn--solid btn--grow" data-add-button {% unless current_variant.available %}disabled{% endunless %}>
+          {%- if current_variant.available -%}Adicionar à sacola{%- else -%}Esgotado{%- endif -%}
+        </button>
+      </div>
+      <p class="pdp__error" data-error hidden></p>
+    {%- endform -%}
+
+    {%- if section.blocks.size > 0 -%}
+      <ul class="perks">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'perk' -%}<li {{ block.shopify_attributes }}>{{ block.settings.text }}</li>{%- endif -%}
+        {%- endfor -%}
+      </ul>
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'accordion' -%}
+          <details class="acc"{% if block.settings.open %} open{% endif %} {{ block.shopify_attributes }}>
+            <summary>{{ block.settings.title }}</summary>
+            <div class="rte">{{ block.settings.text }}</div>
+          </details>
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
+  </div>
+
+  <script type="application/json" data-product-json>{{ product | json }}</script>
+</div>
+
+{%- if section.settings.show_related -%}
+  {%- liquid
+    assign related_source = col
+    if related_source == blank
+      assign related_source = collections.all
+    endif
+  -%}
+  <section class="related">
+    <div class="section-head">
+      <p class="eyebrow reveal">Você também pode gostar</p>
+      <h2 class="reveal">Combina <em>com este aroma</em></h2>
+    </div>
+    <div class="products">
+      {%- assign shown = 0 -%}
+      {%- for p in related_source.products -%}
+        {%- if p.id != product.id and shown < 3 -%}
+          {% render 'product-card', product: p %}
+          {%- assign shown = shown | plus: 1 -%}
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Produto",
+  "settings": [
+    { "type": "checkbox", "id": "show_gift_message", "label": "Campo de mensagem para presente", "default": true },
+    { "type": "checkbox", "id": "show_related", "label": "Mostrar produtos relacionados", "default": true }
+  ],
+  "blocks": [
+    { "type": "perk", "name": "Vantagem", "settings": [
+      { "type": "text", "id": "text", "label": "Texto", "default": "Feito à mão em pequenos lotes" }
+    ]},
+    { "type": "accordion", "name": "Informação (sanfona)", "settings": [
+      { "type": "text", "id": "title", "label": "Título", "default": "Como usar" },
+      { "type": "richtext", "id": "text", "label": "Texto", "default": "<p>Retire a tampa, coloque as varetas e vire-as a cada 3 ou 4 dias para renovar o aroma.</p>" },
+      { "type": "checkbox", "id": "open", "label": "Aberto por padrão", "default": false }
+    ]}
+  ]
+}
+{% endschema %}

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Naju Aromas · Cheiro de casa que abraça a alma</title>
+  <meta name="description" content="Aromatizadores, difusores e presentes artesanais. Aromaterapia, bem-estar e aconchego para a sua casa." />
+  <link rel="icon" href="img/logo-full.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400&family=Parisienne&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="nav" id="nav">
+    <a href="#inicio" class="nav__brand" aria-label="Naju Aromas">
+      <svg class="lotus" viewBox="0 0 48 32" aria-hidden="true"><path d="M24 2c4 5 5 11 0 22-5-11-4-17 0-22Zm0 22c3-7 8-11 15-12-1 7-7 12-15 12Zm0 0c-3-7-8-11-15-12 1 7 7 12 15 12Zm0 0c6-2 12-2 20 1-6 3-13 3-20-1Zm0 0c-6-2-12-2-20 1 6 3 13 3 20-1Z" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+      <span>Naju <em>Aromas</em></span>
+    </a>
+    <nav class="nav__links" id="navLinks">
+      <a href="loja.html">Loja</a>
+      <a href="loja.html?c=presentes">Presentes</a>
+      <a href="#sobre">Sobre</a>
+    </nav>
+    <div class="nav__right">
+      <a href="#" class="nav__bag" data-open-cart aria-label="Abrir sacola">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8Z" fill="none" stroke="currentColor" stroke-width="1"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+        <span class="nav__count" data-cart-count>0</span>
+      </a>
+      <button class="nav__toggle" id="navToggle" aria-label="Abrir menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="hero__text">
+      <p class="eyebrow reveal">Aromaterapia · Bem-estar · Aconchego</p>
+      <h1 class="reveal">Cheiro de casa<br/><span class="script">que abraça a alma</span></h1>
+      <p class="lead reveal">Aromatizadores e difusores feitos à mão, em pequenas porções, para transformar cada canto da sua casa em um lugar de pausa.</p>
+      <div class="hero__actions reveal">
+        <a href="loja.html" class="btn btn--solid">Comprar agora</a>
+        <a href="#colecao" class="btn btn--link">Conhecer a coleção <span>→</span></a>
+      </div>
+    </div>
+    <div class="hero__media reveal">
+      <div class="arch"><img src="img/hero.jpg" alt="Difusor Naju Aromas com flores de madeira" /></div>
+      <div class="hero__seal" aria-hidden="true">
+        <svg viewBox="0 0 120 120"><defs><path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text><textPath href="#circ" textLength="286" lengthAdjust="spacing">feito à mão · com carinho · </textPath></text></svg>
+        <span>N</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- STRIP -->
+  <div class="strip" aria-hidden="true">
+    <div class="strip__track">
+      <span>Produção artesanal</span><i>✦</i><span>Fragrâncias delicadas</span><i>✦</i><span>Embalado com carinho</span><i>✦</i><span>Presentes que ficam na memória</span><i>✦</i>
+      <span>Produção artesanal</span><i>✦</i><span>Fragrâncias delicadas</span><i>✦</i><span>Embalado com carinho</span><i>✦</i><span>Presentes que ficam na memória</span><i>✦</i>
+    </div>
+  </div>
+
+  <!-- MANIFESTO -->
+  <section class="manifesto">
+    <div class="manifesto__badge reveal"><img src="img/logo-full.png" alt="Logo Naju Aromas" /></div>
+    <blockquote class="reveal">
+      “Um aroma tem o poder de nos levar para casa, mesmo quando estamos nela. É sobre <em>desacelerar</em>, respirar fundo e sentir-se acolhida.”
+    </blockquote>
+    <p class="signature reveal">— Naju</p>
+  </section>
+
+  <!-- COLEÇÃO -->
+  <section class="collection" id="colecao">
+    <div class="section-head">
+      <p class="eyebrow reveal">A coleção</p>
+      <h2 class="reveal">Pequenos rituais <em>para todos os ambientes</em></h2>
+    </div>
+
+    <div class="products" id="featuredGrid"></div>
+
+    <div class="collection__cta reveal">
+      <p>Difusores, sprays, peças decorativas e presentes.</p>
+      <a href="loja.html" class="btn btn--outline">Ver toda a loja</a>
+    </div>
+  </section>
+
+  <!-- OBJETO DE DECORAÇÃO -->
+  <section class="feature">
+    <div class="feature__media reveal">
+      <img src="img/flor-madeira.jpg" alt="Flor de madeira aromatizada" loading="lazy" />
+    </div>
+    <div class="feature__text">
+      <p class="eyebrow reveal">Mais que um aroma</p>
+      <h2 class="reveal">Quando não é apenas um aromatizador, <em>mas um objeto de decoração</em></h2>
+      <p class="reveal">Cada peça é pensada para ficar à vista. Vidros escolhidos a dedo, flores de madeira que absorvem a fragrância e acabamentos dourados que conversam com a sua casa.</p>
+      <img class="feature__small reveal" src="img/difusor-abobora.jpg" alt="Difusor decorativo dourado" loading="lazy" />
+    </div>
+  </section>
+
+  <!-- PRESENTES -->
+  <section class="gifts" id="presentes">
+    <div class="gifts__intro">
+      <p class="eyebrow reveal">Presentes</p>
+      <h2 class="reveal">Um presente <em>para quem você ama</em></h2>
+      <p class="reveal">Kits, lembrancinhas e mimos embalados à mão, com laço, tag e todo o cuidado. Do agrado de última hora ao presente especial para uma amiga.</p>
+      <a href="loja.html?c=presentes" class="btn btn--solid reveal">Ver presentes</a>
+    </div>
+    <div class="gifts__grid">
+      <figure class="g1 reveal"><img src="img/kit-presente.jpg" alt="Kit presente com spray e difusor" loading="lazy" /><figcaption>Kit Aconchego</figcaption></figure>
+      <figure class="g2 reveal"><img src="img/presente-amiga.jpg" alt="Aromatizador com laço rosa" loading="lazy" /><figcaption>Para uma amiga especial</figcaption></figure>
+      <figure class="g3 reveal"><img src="img/caixa-presente.jpg" alt="Caixa presente kraft" loading="lazy" /><figcaption>Caixa Naju</figcaption></figure>
+      <figure class="g4 reveal"><img src="img/arranjo.jpg" alt="Arranjo aromático com flores" loading="lazy" /><figcaption>Lembrancinhas</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section class="about" id="sobre">
+    <div class="about__media reveal">
+      <div class="arch arch--soft"><img src="img/artesanal.jpg" alt="Produção artesanal Naju Aromas" loading="lazy" /></div>
+    </div>
+    <div class="about__text">
+      <p class="eyebrow reveal">Sobre a Naju</p>
+      <h2 class="reveal">Feito à mão, <em>de casa para a sua casa</em></h2>
+      <p class="reveal">A Naju Aromas nasceu do desejo de levar aconchego para dentro dos lares. Cada frasco é envasado, etiquetado e embalado artesanalmente, em pequenos lotes, com atenção a cada detalhe.</p>
+      <p class="reveal">Acreditamos que o cheiro de um ambiente muda a forma como a gente se sente nele. Por isso, criamos fragrâncias que acolhem, acalmam e ficam na memória.</p>
+      <ul class="pillars reveal">
+        <li><strong>Aromaterapia</strong><span>Fragrâncias que acalmam</span></li>
+        <li><strong>Bem-estar</strong><span>Pausas no dia a dia</span></li>
+        <li><strong>Aconchego</strong><span>Sentir-se em casa</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section class="contact" id="contato">
+    <svg class="lotus lotus--big reveal" viewBox="0 0 48 32" aria-hidden="true"><path d="M24 2c4 5 5 11 0 22-5-11-4-17 0-22Zm0 22c3-7 8-11 15-12-1 7-7 12-15 12Zm0 0c-3-7-8-11-15-12 1 7 7 12 15 12Zm0 0c6-2 12-2 20 1-6 3-13 3-20-1Zm0 0c-6-2-12-2-20 1 6 3 13 3 20-1Z" fill="none" stroke="currentColor" stroke-width=".8"/></svg>
+    <h2 class="reveal">Leve esse <span class="script">abraço</span> para casa</h2>
+    <p class="reveal">Escolha seu aroma, monte seu presente e receba em casa.</p>
+    <div class="contact__actions reveal">
+      <a href="loja.html" class="btn btn--light">Visitar a loja</a>
+      <a href="https://www.instagram.com/najuaromas/" target="_blank" rel="noopener" class="btn btn--ghost">@najuaromas</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer__brand">Naju <em>Aromas</em></div>
+    <p>Aromaterapia · Bem-estar · Aconchego</p>
+    <nav class="footer__links"><a href="loja.html">Loja</a><a href="https://www.instagram.com/najuaromas/" target="_blank" rel="noopener">Instagram</a><a href="https://wa.me/message/DNF6Y4DW4Y3EL1" target="_blank" rel="noopener">WhatsApp</a></nav>
+    <p class="footer__small">© <span id="year"></span> Naju Aromas. Feito com carinho.</p>
+  </footer>
+
+  <script src="products.js"></script>
+  <script src="shop.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

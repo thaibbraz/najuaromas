@@ -1,0 +1,30 @@
+<section class="contact" id="contato">
+  {% render 'icon-lotus', class: 'lotus--big reveal', stroke: '.8' %}
+  <h2 class="reveal">{{ section.settings.title }} <span class="script">{{ section.settings.script }}</span> {{ section.settings.title_end }}</h2>
+  {%- if section.settings.text != blank -%}<p class="reveal">{{ section.settings.text }}</p>{%- endif -%}
+  <div class="contact__actions reveal">
+    {%- if section.settings.button_label != blank -%}
+      <a href="{{ section.settings.button_link | default: routes.all_products_collection_url }}" class="btn btn--light">{{ section.settings.button_label }}</a>
+    {%- endif -%}
+    {%- if section.settings.second_label != blank -%}
+      <a href="{{ section.settings.second_link }}" target="_blank" rel="noopener" class="btn btn--ghost">{{ section.settings.second_label }}</a>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Chamada final",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Título (início)", "default": "Leve esse" },
+    { "type": "text", "id": "script", "label": "Palavra manuscrita", "default": "abraço" },
+    { "type": "text", "id": "title_end", "label": "Título (fim)", "default": "para casa" },
+    { "type": "text", "id": "text", "label": "Texto", "default": "Escolha seu aroma, monte seu presente e receba em casa." },
+    { "type": "text", "id": "button_label", "label": "Botão", "default": "Visitar a loja" },
+    { "type": "url", "id": "button_link", "label": "Link do botão" },
+    { "type": "text", "id": "second_label", "label": "Segundo botão", "default": "@najuaromas" },
+    { "type": "text", "id": "second_link", "label": "Link do segundo botão", "default": "https://www.instagram.com/najuaromas/" }
+  ],
+  "presets": [{ "name": "Chamada final" }]
+}
+{% endschema %}

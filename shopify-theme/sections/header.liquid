@@ -1,0 +1,55 @@
+{%- liquid
+  assign solid = true
+  if template.name == 'index'
+    assign solid = false
+  endif
+-%}
+<header class="nav{% if solid %} scrolled{% endif %}" id="nav" data-solid="{{ solid }}">
+  <a href="{{ routes.root_url }}" class="nav__brand" aria-label="{{ shop.name }}">
+    {%- if section.settings.logo != blank -%}
+      {{ section.settings.logo | image_url: width: 300 | image_tag: class: 'nav__logo', alt: shop.name, style: 'max-height: 44px; width: auto;' }}
+    {%- else -%}
+      {% render 'icon-lotus' %}
+      <span>{{ section.settings.brand_first }} <em>{{ section.settings.brand_second }}</em></span>
+    {%- endif -%}
+  </a>
+
+  <nav class="nav__links" id="navLinks" aria-label="Menu principal">
+    {%- if section.settings.menu != blank and section.settings.menu.links.size > 0 -%}
+      {%- for link in section.settings.menu.links -%}
+        <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title }}</a>
+      {%- endfor -%}
+    {%- else -%}
+      <a href="{{ routes.all_products_collection_url }}">Loja</a>
+      <a href="{{ routes.collections_url }}">Coleções</a>
+      <a href="{{ routes.root_url }}#sobre">Sobre</a>
+    {%- endif -%}
+    {%- if shop.customer_accounts_enabled -%}
+      <a href="{{ routes.account_url }}" class="nav__account">{% if customer %}Minha conta{% else %}Entrar{% endif %}</a>
+    {%- endif -%}
+  </nav>
+
+  <div class="nav__right">
+    <a href="{{ routes.search_url }}" class="nav__icon" aria-label="Buscar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1"/></svg>
+    </a>
+    <a href="{{ routes.cart_url }}" class="nav__bag" data-open-cart aria-label="Abrir sacola">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8Z" fill="none" stroke="currentColor" stroke-width="1"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+      <span class="nav__count{% if cart.item_count > 0 %} has{% endif %}" data-cart-count>{{ cart.item_count }}</span>
+    </a>
+    <button class="nav__toggle" id="navToggle" aria-label="Abrir menu"><span></span><span></span></button>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Cabeçalho",
+  "class": "section-header",
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Logo (opcional)", "info": "Sem logo, o nome é exibido em texto com o símbolo de lótus." },
+    { "type": "text", "id": "brand_first", "label": "Nome (parte 1)", "default": "Naju" },
+    { "type": "text", "id": "brand_second", "label": "Nome (parte 2, em itálico)", "default": "Aromas" },
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" }
+  ]
+}
+{% endschema %}

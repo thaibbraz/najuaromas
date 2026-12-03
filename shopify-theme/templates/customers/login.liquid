@@ -1,0 +1,19 @@
+<div class="page-wrap page-wrap--form">
+  <h1>Entrar</h1>
+  {%- form 'customer_login', class: 'form' -%}
+    {{ form.errors | default_errors }}
+    <label>E-mail<input type="email" name="customer[email]" autocomplete="email" required></label>
+    <label>Senha<input type="password" name="customer[password]" autocomplete="current-password" required></label>
+    <button class="btn btn--solid btn--block">Entrar</button>
+    <p class="form__links"><a href="#recover" onclick="document.getElementById('recover').hidden=false">Esqueci minha senha</a> · <a href="{{ routes.account_register_url }}">Criar conta</a></p>
+  {%- endform -%}
+  <div id="recover" hidden>
+    <h2>Recuperar senha</h2>
+    {%- form 'recover_customer_password', class: 'form' -%}
+      {{ form.errors | default_errors }}
+      {%- if form.posted_successfully? -%}<p>Enviamos um e-mail com o link para criar uma nova senha.</p>{%- endif -%}
+      <label>E-mail<input type="email" name="email" required></label>
+      <button class="btn btn--outline btn--block">Enviar</button>
+    {%- endform -%}
+  </div>
+</div>

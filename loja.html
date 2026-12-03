@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loja · Naju Aromas</title>
+  <meta name="description" content="Aromatizadores, difusores e presentes artesanais. Aromaterapia, bem-estar e aconchego para a sua casa." />
+  <link rel="icon" href="img/logo-full.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400&family=Parisienne&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="nav scrolled" id="nav" data-solid="true">
+    <a href="index.html" class="nav__brand" aria-label="Naju Aromas">
+      <svg class="lotus" viewBox="0 0 48 32" aria-hidden="true"><path d="M24 2c4 5 5 11 0 22-5-11-4-17 0-22Zm0 22c3-7 8-11 15-12-1 7-7 12-15 12Zm0 0c-3-7-8-11-15-12 1 7 7 12 15 12Zm0 0c6-2 12-2 20 1-6 3-13 3-20-1Zm0 0c-6-2-12-2-20 1 6 3 13 3 20-1Z" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+      <span>Naju <em>Aromas</em></span>
+    </a>
+    <nav class="nav__links" id="navLinks">
+      <a href="loja.html">Loja</a>
+      <a href="loja.html?c=presentes">Presentes</a>
+      <a href="index.html#sobre">Sobre</a>
+    </nav>
+    <div class="nav__right">
+      <a href="#" class="nav__bag" data-open-cart aria-label="Abrir sacola">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8Z" fill="none" stroke="currentColor" stroke-width="1"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+        <span class="nav__count" data-cart-count>0</span>
+      </a>
+      <button class="nav__toggle" id="navToggle" aria-label="Abrir menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main class="shop">
+    <header class="shop__head">
+      <p class="eyebrow reveal">A loja</p>
+      <h1 class="reveal">Todos os <em>aromas</em></h1>
+      <p class="lead reveal">Difusores, sprays, peças decorativas e presentes, feitos à mão em pequenos lotes.</p>
+    </header>
+    <div class="shop__bar">
+      <div class="chips" id="chips"></div>
+      <div class="shop__meta">
+        <span id="shopCount"></span>
+        <label class="sort"><span>Ordenar</span>
+          <select id="sort"><option value="destaque">Destaques</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option></select>
+        </label>
+      </div>
+    </div>
+    <div class="products products--shop" id="shopGrid"></div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__brand">Naju <em>Aromas</em></div>
+    <p>Aromaterapia · Bem-estar · Aconchego</p>
+    <nav class="footer__links"><a href="loja.html">Loja</a><a href="https://www.instagram.com/najuaromas/" target="_blank" rel="noopener">Instagram</a><a href="https://wa.me/message/DNF6Y4DW4Y3EL1" target="_blank" rel="noopener">WhatsApp</a></nav>
+    <p class="footer__small">© <span id="year"></span> Naju Aromas. Feito com carinho.</p>
+  </footer>
+
+  <script src="products.js"></script>
+  <script src="shop.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

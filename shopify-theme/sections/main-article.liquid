@@ -1,0 +1,12 @@
+<article class="page-wrap page-wrap--narrow">
+  <header class="shop__head">
+    <p class="eyebrow">{{ article.published_at | date: '%d/%m/%Y' }}</p>
+    <h1>{{ article.title }}</h1>
+  </header>
+  {%- if article.image -%}<div class="article__img">{{ article.image | image_url: width: 1400 | image_tag: alt: article.title }}</div>{%- endif -%}
+  <div class="rte">{{ article.content }}</div>
+  <p class="center"><a href="{{ blog.url }}" class="btn btn--link">← Voltar</a></p>
+</article>
+{% schema %}
+{ "name": "Artigo", "settings": [] }
+{% endschema %}

@@ -1,0 +1,9 @@
+<div class="page-wrap page-wrap--form">
+  <h1>Ativar conta</h1>
+  {%- form 'activate_customer_password', class: 'form' -%}
+    {{ form.errors | default_errors }}
+    <label>Senha<input type="password" name="customer[password]" required></label>
+    <label>Confirmar senha<input type="password" name="customer[password_confirmation]" required></label>
+    <button class="btn btn--solid btn--block">Ativar</button>
+  {%- endform -%}
+</div>

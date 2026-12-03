@@ -1,0 +1,123 @@
+// Catálogo de EXEMPLO (placeholder). Nomes, preços e fragrâncias são provisórios.
+// Na loja Shopify, os produtos vêm do painel da Shopify; este arquivo é só para a prévia local.
+const FRAGRANCIAS = ['Bambu', 'Lavanda', 'Chá Branco', 'Alecrim', 'Flor de Algodão'];
+
+const CATEGORIAS = [
+  { id: 'difusores', nome: 'Difusores' },
+  { id: 'sprays', nome: 'Sprays' },
+  { id: 'decorativos', nome: 'Decorativos' },
+  { id: 'presentes', nome: 'Presentes' },
+];
+
+const PRODUTOS = [
+  {
+    id: 'difusor-de-varetas', nome: 'Difusor de Varetas', categoria: 'difusores',
+    img: 'img/difusor-varetas.jpg',
+    resumo: 'Perfume contínuo e suave para sala, quarto ou lavabo.',
+    descricao: 'Nosso difusor clássico, envasado à mão em vidro quadrado com tampa preta e varetas de fibra. Espalha o aroma de forma contínua e delicada, ideal para ambientes de até 15 m².',
+    opcoes: { 'Fragrância': FRAGRANCIAS, 'Tamanho': ['100 ml', '250 ml'] },
+    precos: { '100 ml': 59.9, '250 ml': 89.9 },
+  },
+  {
+    id: 'difusor-botanico', nome: 'Difusor Botânico', categoria: 'difusores',
+    img: 'img/alecrim.jpg',
+    resumo: 'Ramos naturais suspensos no vidro. Verde e fresco.',
+    descricao: 'Um difusor que também é um pequeno jardim: ramos de alecrim suspensos no óleo aromático, em frasco de vidro com tampa de madeira e acabamento dourado.',
+    opcoes: { 'Fragrância': ['Alecrim', 'Bambu'] },
+    preco: 119.9,
+  },
+  {
+    id: 'difusor-floral-cha-branco', nome: 'Difusor Floral', categoria: 'difusores',
+    img: 'img/hero.jpg',
+    resumo: 'Flores de madeira mergulhadas em fragrância delicada.',
+    descricao: 'Frasco de vidro arredondado com flores de madeira que absorvem e liberam o aroma lentamente. Uma peça que decora e perfuma ao mesmo tempo.',
+    opcoes: { 'Fragrância': FRAGRANCIAS },
+    preco: 99.9,
+  },
+  {
+    id: 'difusor-decorativo-dourado', nome: 'Difusor Decorativo Dourado', categoria: 'difusores',
+    img: 'img/difusor-abobora.jpg',
+    resumo: 'Vidro lapidado com tampa dourada e flor de madeira.',
+    descricao: 'Vidro lapidado em formato orgânico, tampa dourada e flor de madeira aromatizada. Para quem quer um aroma que também seja o destaque da decoração.',
+    opcoes: { 'Fragrância': FRAGRANCIAS },
+    preco: 109.9,
+  },
+  {
+    id: 'agua-para-lencois', nome: 'Água para Lençóis', categoria: 'sprays',
+    img: 'img/agua-lencois.jpg',
+    resumo: 'Frescor na roupa de cama para noites tranquilas.',
+    descricao: 'Borrife sobre lençóis, travesseiros e toalhas antes de dormir. Perfume leve, que acalma e deixa a cama com cheirinho de roupa limpa.',
+    opcoes: { 'Fragrância': ['Flor de Algodão', 'Lavanda', 'Chá Branco'] },
+    preco: 49.9,
+  },
+  {
+    id: 'home-spray', nome: 'Home Spray', categoria: 'sprays',
+    img: 'img/agua-lencois.jpg',
+    resumo: 'Um toque de perfume no ar, nas cortinas e nos tecidos.',
+    descricao: 'Aromatizador em spray para ambientes e tecidos. Perfuma na hora e é perfeito para receber visitas.',
+    opcoes: { 'Fragrância': FRAGRANCIAS },
+    preco: 49.9,
+  },
+  {
+    id: 'kit-lavanda', nome: 'Kit Lavanda', categoria: 'sprays',
+    img: 'img/lavanda.jpg',
+    resumo: 'Spray e difusor decorado na fragrância do relaxamento.',
+    descricao: 'Home spray de lavanda acompanhado de difusor em vidro trabalhado com pingente de folha. O clássico do relaxamento em versão para presentear ou se presentear.',
+    preco: 139.9,
+  },
+  {
+    id: 'aromatizador-floral', nome: 'Aromatizador Floral', categoria: 'decorativos',
+    img: 'img/aromatizador-floral.jpg',
+    resumo: 'Vidro generoso coroado com flores.',
+    descricao: 'Pote de vidro amplo, coroado com um arranjo de flores de tecido e madeira. Perfuma o ambiente e funciona como peça de centro.',
+    opcoes: { 'Fragrância': FRAGRANCIAS },
+    preco: 129.9,
+  },
+  {
+    id: 'flor-de-madeira', nome: 'Flor de Madeira Aromatizada', categoria: 'decorativos',
+    img: 'img/flor-madeira.jpg',
+    resumo: 'Uma rosa que perfuma: renove com gotas de essência.',
+    descricao: 'Rosa feita em madeira, que absorve a essência e libera o aroma devagar. Coloque sobre um difusor, uma bandeja ou na gaveta.',
+    opcoes: { 'Cor': ['Rosé', 'Natural', 'Preta'] },
+    preco: 39.9,
+  },
+  {
+    id: 'arranjo-aromatico', nome: 'Arranjo Aromático', categoria: 'decorativos',
+    img: 'img/arranjo.jpg',
+    resumo: 'Mini arranjo em vidro com varetas e tag Naju.',
+    descricao: 'Pequeno vaso de vidro com arranjo de flores e varetas aromáticas. Delicado para mesas de cabeceira, escrivaninhas e lavabos.',
+    opcoes: { 'Fragrância': FRAGRANCIAS },
+    preco: 79.9,
+  },
+  {
+    id: 'kit-aconchego', nome: 'Kit Aconchego', categoria: 'presentes',
+    img: 'img/kit-presente.jpg',
+    resumo: 'Spray + difusor em sacola com laço de cetim.',
+    descricao: 'Home spray e difusor de varetas embalados em sacola translúcida com laço de cetim verde, palha e tag personalizada.',
+    opcoes: { 'Fragrância': FRAGRANCIAS },
+    preco: 149.9,
+  },
+  {
+    id: 'caixa-presente-naju', nome: 'Caixa Presente Naju', categoria: 'presentes',
+    img: 'img/caixa-presente.jpg',
+    resumo: 'Caixa kraft com visor, difusor e mimos.',
+    descricao: 'Caixa kraft com visor, laço e seleção de produtos Naju. Acompanha cartão para mensagem.',
+    preco: 169.9,
+  },
+  {
+    id: 'presente-amiga-especial', nome: 'Presente para uma Amiga', categoria: 'presentes',
+    img: 'img/presente-amiga.jpg',
+    resumo: 'Aromatizador com laço e flor, pronto para entregar.',
+    descricao: 'Aromatizador em vidro quadrado decorado com laço de cetim e flor. Já vai embalado para presente.',
+    opcoes: { 'Cor do laço': ['Rosa', 'Verde', 'Natural'] },
+    preco: 99.9,
+  },
+  {
+    id: 'lembrancinha', nome: 'Lembrancinha Naju', categoria: 'presentes',
+    img: 'img/sacola-presente.jpg',
+    resumo: 'Mimo de última hora, sem gastar muito.',
+    descricao: 'Mini aromatizador em sacolinha com laço e flor de madeira. Perfeito para lembrancinhas de aniversário, chá e eventos. Consulte valores para quantidades maiores.',
+    opcoes: { 'Fragrância': FRAGRANCIAS },
+    preco: 29.9,
+  },
+];

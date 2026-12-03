@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}" class="no-js">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#F7F2EA">
+    <link rel="canonical" href="{{ canonical_url }}">
+    <title>
+      {{ page_title }}{% if current_page != 1 %} · Página {{ current_page }}{% endif %}{% unless page_title contains shop.name %} · {{ shop.name }}{% endunless %}
+    </title>
+    {% if page_description %}<meta name="description" content="{{ page_description | escape }}">{% endif %}
+    {% if settings.favicon != blank %}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 64, height: 64 }}">
+    {% else %}
+      <link rel="icon" type="image/jpeg" href="{{ 'logo.jpg' | asset_url }}">
+    {% endif %}
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400&family=Parisienne&display=swap" rel="stylesheet">
+
+    {{ 'naju.css' | asset_url | stylesheet_tag }}
+    <style>
+      :root {
+        --cream: {{ settings.color_background }};
+        --olive: {{ settings.color_primary }};
+        --gold: {{ settings.color_accent }};
+      }
+    </style>
+    <script>document.documentElement.classList.replace('no-js', 'js');</script>
+    {{ content_for_header }}
+  </head>
+
+  <body class="template-{{ template.name }}">
+    <a class="skip-link" href="#main">Pular para o conteúdo</a>
+    {% section 'header' %}
+
+    <main id="main">
+      {{ content_for_layout }}
+    </main>
+
+    {% section 'footer' %}
+    {% section 'cart-drawer' %}
+
+    <script>
+      window.naju = {
+        routes: {
+          cart_add: '{{ routes.cart_add_url }}',
+          cart_change: '{{ routes.cart_change_url }}',
+          cart: '{{ routes.cart_url }}'
+        },
+        moneyFormat: {{ shop.money_format | json }}
+      };
+    </script>
+    <script src="{{ 'naju.js' | asset_url }}" defer></script>
+  </body>
+</html>

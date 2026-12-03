@@ -1,0 +1,21 @@
+{%- layout none -%}
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vale-presente · {{ shop.name }}</title>
+  {{ 'naju.css' | asset_url | stylesheet_tag }}
+  {{ content_for_header }}
+</head>
+<body class="template-gift-card">
+  <div class="password">
+    <img class="password__logo" src="{{ 'logo.jpg' | asset_url }}" alt="{{ shop.name }}" width="640" height="640">
+    <h1>Seu <span class="script">vale-presente</span></h1>
+    <p class="pdp__price">{{ gift_card.balance | money }}</p>
+    {%- if gift_card.expired or gift_card.enabled == false -%}<p class="lead">Este vale-presente não está mais ativo.</p>{%- endif -%}
+    <p class="lead">Use o código abaixo na finalização da compra:</p>
+    <p class="gift-code">{{ gift_card.code | format_code }}</p>
+    <p><a href="{{ shop.url }}" class="btn btn--solid">Ir para a loja</a></p>
+  </div>
+</body>
+</html>

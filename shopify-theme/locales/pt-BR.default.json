@@ -1,0 +1,9 @@
+{
+  "general": {
+    "password_page": {
+      "login_form_heading": "Entrar com senha",
+      "login_form_password_label": "Senha",
+      "login_form_submit": "Entrar"
+    }
+  }
+}
